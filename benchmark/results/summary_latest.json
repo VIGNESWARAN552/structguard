@@ -1,0 +1,7 @@
+{
+  "timestamp": "20260227_002143",
+  "cases_run": 5,
+  "structguard_avg": 8817.0,
+  "baseline_avg": 2800.0,
+  "improvement_pct": 214.9
+}

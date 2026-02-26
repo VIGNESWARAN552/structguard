@@ -1,0 +1,66 @@
+# ============================================================
+# StructGuard — Cursor Rules
+# https://github.com/YOUR_GITHUB/structguard
+# ============================================================
+
+# === PROJECT OVERVIEW ===
+# StructGuard is a Zero-Hallucination Financial Data Agent.
+# It enforces strict Pydantic schemas on all LLM outputs,
+# auto-retries on validation failure, and benchmarks against vanilla Claude.
+
+# === CODE STANDARDS ===
+
+# 1. TYPE SAFETY — All functions MUST have full type annotations
+#    ✅ def run(query: str, mode: str) -> SIPResult:
+#    ❌ def run(query, mode):
+
+# 2. PYDANTIC FIRST — Any structured data output MUST use Pydantic models
+#    Never return raw dicts from agent functions for structured data.
+#    ✅ return SIPResult(monthly_investment=5000, ...)
+#    ❌ return {"monthly_investment": 5000, ...}
+
+# 3. SECRETS — Never hardcode API keys or tokens. Always use env vars.
+#    ✅ api_key = os.getenv("ANTHROPIC_API_KEY")
+#    ❌ api_key = "sk-ant-..."
+
+# 4. DOCSTRINGS — All classes and public functions require Google-style docstrings.
+#    ✅ """Run the SIP projection agent.\n\n    Args:\n        query: ...\n    Returns:\n        Validated SIPResult.\n    """
+#    ❌ # runs agent
+
+# 5. ERROR HANDLING — LLM calls must always be wrapped and provide meaningful errors.
+#    ✅ except ValidationError as e: raise AgentValidationError(f"Schema mismatch: {e}")
+#    ❌ except: pass
+
+# 6. IMPORTS — Group: stdlib → third-party → local. Separated by blank lines.
+
+# 7. NAMING CONVENTIONS
+#    - Classes: PascalCase (SIPResult, StructGuardAgent)
+#    - Functions: snake_case (run_sip, score_output)
+#    - Constants: UPPER_SNAKE (MAX_RETRIES, LLM_PROVIDER)
+#    - Files: snake_case (run_benchmark.py)
+
+# 8. FILE STRUCTURE — New agent modes go in agent/schemas.py + agent/prompts.py
+#    New benchmark cases go in benchmark/cases.py
+#    New scoring dimensions go in benchmark/scorer.py
+
+# 9. TESTING — When adding new schema fields, add a corresponding validator test.
+
+# 10. BENCHMARKING — When changing prompts, re-run: python benchmark/run_benchmark.py
+#     and include the updated results in your commit message.
+
+# === AI CODING ASSISTANT BEHAVIOR ===
+# When using Cursor AI in this project:
+# - Always suggest Pydantic models for any new structured output
+# - Always suggest os.getenv() for any configuration value
+# - Always add type hints to suggested code
+# - When implementing a new agent mode, follow the pattern in agent/core.py (MODE_CONFIG)
+# - Never suggest storing API keys in code files
+# - Suggest rich library for any new CLI output features
+
+# === FILE RESPONSIBILITIES ===
+# agent/schemas.py   → Pydantic models (source of truth for structure)
+# agent/core.py      → LLM calls + retry loop (engine)
+# agent/prompts.py   → All prompt strings (change prompts here only)
+# benchmark/scorer.py → Scoring formulas (change metrics here)
+# benchmark/cases.py  → Test cases (add new cases here)
+# main.py            → CLI only — no business logic here
