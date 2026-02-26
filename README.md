@@ -67,7 +67,7 @@ User Query (plain text)
 ### 1. Clone and Setup
 
 ```bash
-git clone https://github.com/YOUR_GITHUB/structguard.git
+git clone https://github.com/VIGNESWARAN552/structguard.git
 cd structguard
 python -m venv venv
 venv\Scripts\activate          # Windows
